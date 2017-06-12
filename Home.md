@@ -28,29 +28,45 @@ To view the branches:
 $ git branch -r | grep origin
 ```
 
-### `origin/throttle-bitsplit`
+### `research/throttling/bitsplit`
 
-Bitsplitting algorithm for adaptive throttling. Guard-to-client connections are throttled by fairly splitting bandwidth among all such connections. The algorithm adaptively modifies the per-connection bandwidth rate settings and can be enabled by setting the PerConnSplitBits config option to a non-zero value.
+Bitsplitting algorithm for adaptive throttling. Guard-to-client connections are throttled by fairly splitting bandwidth among all such connections. The algorithm adaptively modifies the per-connection bandwidth rate settings and can be enabled by setting the `PerConnSplitBits` config option to a non-zero value.
 
-### `origin/throttle-flag`
+### `research/throttling/flag`
 
-Fingerprinting algorithm for adaptive throttling. If PerConnBWFingerprint is non-zero, guard-to-client connections are flagged if they use more than the FairEWMA portion of the bandwidth, the EWMA a connection would have if it was using exactly its fair share of bandwidth over time. Flagged connections are throttled at the PerConnBWFingerprint rate, until their EWMA falls below (PerConnBWPenalty * FairEWMA).
+Fingerprinting algorithm for adaptive throttling. If `PerConnBWFingerprint` is non-zero, guard-to-client connections are flagged if they use more than the FairEWMA portion of the bandwidth, the EWMA a connection would have if it was using exactly its fair share of bandwidth over time. Flagged connections are throttled at the `PerConnBWFingerprint` rate, until their EWMA falls below (`PerConnBWPenalty` * FairEWMA).
 
 PerConnBWFingerprint and PerConnBWPenalty are config options, and disabled by default.
 
-This algorithm requires each connection to track EWMA. The EWMA halflife for these connections can be set with PerConnHalflife and is used the same way as CircuitPriorityHalflife. PerConnHalflife defaults to 30 if not set and PerConnBWFingerprint is enabled.
+This algorithm requires each connection to track EWMA. The EWMA halflife for these connections can be set with `PerConnHalflife` and is used the same way as `CircuitPriorityHalflife`. `PerConnHalflife` defaults to 30 if not set and `PerConnBWFingerprint` is enabled.
 
-PerConnHalflife cell counters can be tracked over time by setting config PerConnHalflifeVerbose to non-zero. This results in a log entry EVERY time the token buckets are refilled, so use with caution.
+`PerConnHalflife` cell counters can be tracked over time by setting config `PerConnHalflifeVerbose` to non-zero. This results in a log entry EVERY time the token buckets are refilled, so use with caution.
 
-### `origin/throttle-threshold`
+### `research/throttling/threshold`
 
-Threshold algorithm for adaptive throttling. Adaptively select the loudest config PerConnBWThreshold percent of connections and throttle them to the average throughput of the connection represented by PerConnBWThreshold (if PerConnBWThreshold is 10 and there are 100 connections, the throttle rate for the 10 loudest connections is the throughput of the 10th loudest connection).
+Threshold algorithm for adaptive throttling. Adaptively select the loudest config `PerConnBWThreshold` percent of connections and throttle them to the average throughput of the connection represented by `PerConnBWThreshold` (if `PerConnBWThreshold` is 10 and there are 100 connections, the throttle rate for the 10 loudest connections is the throughput of the 10th loudest connection).
 
-Never throttle below config PerConnBWFloor Bps no matter what.
+Never throttle below config `PerConnBWFloor` Bps no matter what.
 
-Throughputs for each connections are computed over the last config PerConnBWRefresh seconds.
+Throughputs for each connections are computed over the last config `PerConnBWRefresh` seconds.
 
-Requires per-connection EWMA, so PerConnHalflife will be defaulted to 30 if not set and PerConnBWThreshold is enabled. PerConnHalflifeVerbose config can be set to non-zero to log per-connection cell counts over time. Use with caution as it generates lots of log entries.
+Requires per-connection EWMA, so `PerConnHalflife` will be defaulted to 30 if not set and `PerConnBWThreshold` is enabled. `PerConnHalflifeVerbose` config can be set to non-zero to log per-connection cell counts over time. Use with caution as it generates lots of log entries.
+
+### `research/lira/v1-squashed`
+
+TODO.
+
+### `research/kist/v2-squashed`
+
+TODO.
+
+### `research/taps/v1-squashed`
+
+TODO.
+
+### `research/peerflow/v2-squashed`
+
+TODO.
 
 ### tor/*
 
